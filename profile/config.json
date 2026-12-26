@@ -1,20 +1,114 @@
+
 {
- "username": "SanaldunyaDONKISOTU",
- "name": "TRJ",
- "role": "Siber Güvenlik | SOC Analyst Adayı",
- "location": "",
- "about": [
-  ["TRJ-SOC-Toolkit deposunu açtım", "Kas 2026"],
-  ["SOC, SIEM ve log analizi öğreniyorum", "şu an"],
-  ["TRJ-DomainSpy ve TRJ-X'i yayınladım", "Ağu 2025"],
-  ["GitHub'a katıldım", "2020"]
- ],
- "stack": [["Linux","linux"],["Kali Linux","kalilinux"],["Windows",""],["Wireshark","wireshark"],["Nmap",""],["Metasploit","metasploit"],["Burp Suite","burpsuite"],["SQLmap",""],["Python","python"],["Bash","gnubash"],["PHP","php"],["MySQL","mysql"],["JavaScript","javascript"],["Telegram","telegram"],["VirtualBox","virtualbox"],["VMware","vmware"]],
- "projects": [
-  ["TRJ-SOC-Toolkit","SOC çalışmaları için araç seti","Python",["soc","güvenlik"]],
-  ["TRJ-DomainSpy","Basit port kontrol aracı","Python",["ağ","keşif"]],
-  ["whatsapp-clone","WhatsApp klonu","JavaScript",["web","klon"]],
-  ["TRJ-X","Bot denemesi","JavaScript",["bot","deneme"]]
- ],
- "links": [["GitHub","https://github.com/SanaldunyaDONKISOTU","github"]]
+  "username": "SanaldunyaDONKISOTU",
+  "name": "TRJ",
+  "headline": "Cybersecurity Researcher | Aspiring SOC Analyst | Security Tool Developer",
+  "role": "Cybersecurity | SOC Analyst Candidate",
+  "location": "Türkiye",
+  "about": [
+    {
+      "title": "SOC & Blue Team Development",
+      "description": "SIEM, log analysis, threat detection and incident response üzerine çalışmalar yürütüyorum.",
+      "date": "Present"
+    },
+    {
+      "title": "TRJ-SOC-Toolkit",
+      "description": "SOC operasyonları ve güvenlik analizleri için açık kaynak araç seti geliştirdim.",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Security Tool Development",
+      "description": "TRJ-DomainSpy ve TRJ-X projelerini geliştirdim ve yayınladım.",
+      "date": "Aug 2025"
+    },
+    {
+      "title": "Open Source Journey",
+      "description": "GitHub üzerinde yazılım ve siber güvenlik projeleri geliştiriyorum.",
+      "date": "2020"
+    }
+  ],
+  "focus": [
+    "Security Operations Center (SOC)",
+    "SIEM & Log Analysis",
+    "Blue Team Operations",
+    "Threat Detection & Analysis",
+    "Network Security",
+    "OSINT & Reconnaissance",
+    "Security Automation",
+    "Incident Response"
+  ],
+  "stack": {
+    "operating_systems": [
+      ["Linux", "linux"],
+      ["Kali Linux", "kalilinux"],
+      ["Windows", ""]
+    ],
+    "security_tools": [
+      ["Wireshark", "wireshark"],
+      ["Nmap", ""],
+      ["Metasploit", "metasploit"],
+      ["Burp Suite", "burpsuite"],
+      ["SQLmap", ""]
+    ],
+    "programming": [
+      ["Python", "python"],
+      ["Bash", "gnubash"],
+      ["PHP", "php"],
+      ["JavaScript", "javascript"],
+      ["MySQL", "mysql"]
+    ],
+    "infrastructure": [
+      ["VirtualBox", "virtualbox"],
+      ["VMware", "vmware"],
+      ["Telegram", "telegram"]
+    ]
+  },
+  "projects": [
+    {
+      "name": "TRJ-SOC-Toolkit",
+      "description": "SOC analizleri, güvenlik operasyonları ve savunma odaklı çalışmalar için geliştirilen Python araç seti.",
+      "language": "Python",
+      "category": "Blue Team",
+      "tags": ["SOC", "Blue Team", "Security Automation"]
+    },
+    {
+      "name": "TRJ-DomainSpy",
+      "description": "Domain ve ağ keşif süreçlerini destekleyen güvenlik araştırma aracı.",
+      "language": "Python",
+      "category": "Security Research",
+      "tags": ["OSINT", "Network Reconnaissance", "Python"]
+    },
+    {
+      "name": "TRJ-X",
+      "description": "Otomasyon ve bot geliştirme üzerine deneysel JavaScript projesi.",
+      "language": "JavaScript",
+      "category": "Automation",
+      "tags": ["JavaScript", "Automation", "Bot Development"]
+    },
+    {
+      "name": "whatsapp-clone",
+      "description": "Modern mesajlaşma arayüzü ve web uygulaması geliştirme üzerine klon projesi.",
+      "language": "JavaScript",
+      "category": "Web Development",
+      "tags": ["JavaScript", "Web Development", "UI"]
+    }
+  ],
+  "career_goal": {
+    "title": "Aspiring SOC Analyst",
+    "description": "Gerçek dünya senaryoları üzerinden güvenlik olaylarını analiz edebilen, tehditleri tespit edebilen ve savunma operasyonlarında görev alabilen bir siber güvenlik uzmanı olmak.",
+    "interests": [
+      "SOC Tier 1",
+      "SIEM Monitoring",
+      "EDR & XDR",
+      "Threat Intelligence",
+      "Digital Forensics"
+    ]
+  },
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/SanaldunyaDONKISOTU",
+      "icon": "github"
+    }
+  ]
 }
