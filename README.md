@@ -1,73 +1,9 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/daria-stanilevici/daria-stanilevici/main/assets/about_daria.gif" width="100%" />
-
-# TRJ | Siber Güvenlik
-
-**Siber Güvenlik Meraklısı | SOC Analyst Adayı | Güvenlik Aracı Geliştiricisi**
-
-</div>
-
-## 💫 Hakkımda
-
-Merhaba, ben TRJ! 👋
-
-Siber güvenlik alanında kendimi geliştiren, sistemlerin ve ağların çalışma mantığını anlamaya odaklanan bir siber güvenlik meraklısıyım.
-
-Hedefim, **SOC Analyst** olarak profesyonel kariyerime başlamak ve siber güvenlik alanında sağlam teknik temellere sahip bir uzman olmak.
-
-Linux, ağ teknolojileri, güvenlik analizleri ve terminal tabanlı araçlar üzerine çalışıyorum. Kullandığım araçların yalnızca nasıl çalıştırıldığını değil, arka planda nasıl çalıştığını da öğrenmeye önem veriyorum.
-
-## 🛠️ Teknik Beceriler ve Araçlar
-
-| Alan | Teknolojiler |
-|---|---|
-| İşletim Sistemleri | Linux, Kali Linux, Windows |
-| Ağ Teknolojileri | TCP/IP, DNS, HTTP/HTTPS, ARP, DHCP, VLAN |
-| Ağ Analizi | Wireshark, Nmap |
-| Bilgi Toplama | WHOIS, DIG, NSLOOKUP, Sublist3r, crt.sh |
-| Güvenlik Testleri | Metasploit, Burp Suite, SQLmap |
-| Programlama | Python, Bash, PHP |
-| Veritabanı | MySQL |
-| Otomasyon | Python Scripts, Telegram Bot API |
-| Sanallaştırma | VirtualBox, VMware |
-
-## 📚 Şu Anda Öğreniyorum
-
-- SOC Operations ve SIEM temelleri
-- Log analizi ve güvenlik olaylarının incelenmesi
-- Wazuh, Security Onion ve ELK Stack
-- Incident Detection & Response
-- Network Traffic Analysis
-- Linux sistem yönetimi
-- Threat Intelligence ve Threat Hunting
-
-## 🚀 Üzerinde Çalıştığım Projeler
-
-- Terminal tabanlı bilgi toplama ve keşif araçları
-- Ağ tarama ve analiz araçları
-- Python ile siber güvenlik otomasyonları
-- Telegram Bot API entegrasyonlu güvenlik araçları
-- Uygulamalı siber güvenlik laboratuvarları
-
-## 🎯 Hedeflerim
-
-- Profesyonel bir SOC Analyst olmak
-- Linux ve ağ teknolojilerinde güçlü bir temel oluşturmak
-- SIEM platformlarını etkin şekilde kullanabilmek
-- Python ve Bash ile güvenlik araçları geliştirmek
-- Siber güvenlik olaylarını analiz edebilecek teknik yetkinliğe ulaşmak
-
-## 🤝 Benimle Bağlantı Kur
-
-- GitHub: [@SanaldunyaDONKISOTU](https://github.com/SanaldunyaDONKISOTU)
-
----
-
-> "Araçları kullanmayı öğrenmekle yetinme, nasıl çalıştıklarını da anla."
-
-<div align="center">
-
-**Profilimi ziyaret ettiğin için teşekkürler!** 👨‍💻
-
-</div>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="TRJ, Siber Güvenlik | SOC Analyst Adayı"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="TRJ-SOC-Toolkit deposunu açtım; SOC, SIEM ve log analizi öğreniyorum; TRJ-DomainSpy ve TRJ-X'i yayınladım; GitHub'a katıldım"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Linux, Kali Linux, Windows, Wireshark, Nmap, Metasploit, Burp Suite, SQLmap, Python, Bash, PHP, MySQL, JavaScript, Telegram, VirtualBox, VMware"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub istatistikleri"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Kullanılan diller"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Katkı grafiği ve seri"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projeler"></picture></p>
+<p align="center"><a href="https://github.com/SanaldunyaDONKISOTU/TRJ-SOC-Toolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project0-dark.svg"><img src="profile/cards/project0-light.svg" width="49%" alt="TRJ-SOC-Toolkit: SOC çalışmaları için araç seti"></picture></a> <a href="https://github.com/SanaldunyaDONKISOTU/TRJ-DomainSpy"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project1-dark.svg"><img src="profile/cards/project1-light.svg" width="49%" alt="TRJ-DomainSpy: Basit port kontrol aracı"></picture></a> <a href="https://github.com/SanaldunyaDONKISOTU/whatsapp-clone"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project2-dark.svg"><img src="profile/cards/project2-light.svg" width="49%" alt="whatsapp-clone: WhatsApp klonu"></picture></a> <a href="https://github.com/SanaldunyaDONKISOTU/TRJ-X"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project3-dark.svg"><img src="profile/cards/project3-light.svg" width="49%" alt="TRJ-X: Bot denemesi"></picture></a></p>
+<p align="center"><a href="https://github.com/SanaldunyaDONKISOTU"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link0-dark.svg"><img src="profile/cards/link0-light.svg" width="23%" alt="GitHub"></picture></a></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date"></picture></p>

@@ -1,0 +1,18 @@
+{
+  "name": "p",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "jetbrains-mono": "1.0.6",
+    "sharp": "0.34.3",
+    "simple-icons": "15.0.0",
+    "subset-font": "2.4.0"
+  }
+}

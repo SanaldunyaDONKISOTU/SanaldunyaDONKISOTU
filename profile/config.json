@@ -1,0 +1,20 @@
+{
+ "username": "SanaldunyaDONKISOTU",
+ "name": "TRJ",
+ "role": "Siber Güvenlik | SOC Analyst Adayı",
+ "location": "",
+ "about": [
+  ["TRJ-SOC-Toolkit deposunu açtım", "Kas 2026"],
+  ["SOC, SIEM ve log analizi öğreniyorum", "şu an"],
+  ["TRJ-DomainSpy ve TRJ-X'i yayınladım", "Ağu 2025"],
+  ["GitHub'a katıldım", "2020"]
+ ],
+ "stack": [["Linux","linux"],["Kali Linux","kalilinux"],["Windows",""],["Wireshark","wireshark"],["Nmap",""],["Metasploit","metasploit"],["Burp Suite","burpsuite"],["SQLmap",""],["Python","python"],["Bash","gnubash"],["PHP","php"],["MySQL","mysql"],["JavaScript","javascript"],["Telegram","telegram"],["VirtualBox","virtualbox"],["VMware","vmware"]],
+ "projects": [
+  ["TRJ-SOC-Toolkit","SOC çalışmaları için araç seti","Python",["soc","güvenlik"]],
+  ["TRJ-DomainSpy","Basit port kontrol aracı","Python",["ağ","keşif"]],
+  ["whatsapp-clone","WhatsApp klonu","JavaScript",["web","klon"]],
+  ["TRJ-X","Bot denemesi","JavaScript",["bot","deneme"]]
+ ],
+ "links": [["GitHub","https://github.com/SanaldunyaDONKISOTU","github"]]
+}
