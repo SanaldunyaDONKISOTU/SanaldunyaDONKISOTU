@@ -38,6 +38,7 @@ const icon = (slug, x, y, s, fill) => {
   : `<path transform="translate(${x} ${y}) scale(${s / 24})" d="M3 4h18v16H3zM7 9l3 3-3 3M13 15h4" stroke="${fill}" stroke-width="2" fill="none"/>`;
 };
 
+const files = {};
 async function card(name, w, h, c, body, usesData = false) {
  if (usesData && !real) body += text(w - 24, 30, 'Örnek veri', c.mu, 16, 'end');
  const chars = [...new Set(body.replace(/<[^>]*>/g, ' ') + ' &<>"\'')].join('');
@@ -48,7 +49,10 @@ async function card(name, w, h, c, body, usesData = false) {
 @keyframes fall{from{transform:translateY(-400px)}to{transform:translateY(460px)}}.rain{animation:fall 7s linear infinite}
 @keyframes blink{50%{opacity:0}}.cur{animation:blink 1s step-end infinite}
 @media(prefers-reduced-motion:reduce){.p,.rain,.cur{animation:none}}`;
- fs.writeFileSync(at(`cards/${name}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>${css}</style><clipPath id="k"><rect width="${w}" height="${h}" rx="18"/></clipPath><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="18" fill="${c.bg}" stroke="${c.line}" stroke-width="2"/><g clip-path="url(#k)">${body}</g></svg>`);
+ const svg = (`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>${css}</style><clipPath id="k"><rect width="${w}" height="${h}" rx="18"/></clipPath><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="18" fill="${c.bg}" stroke="${c.line}" stroke-width="2"/><g clip-path="url(#k)">${body}</g></svg>`);
+ const file = `${name}-${crypto.createHash('sha1').update(svg).digest('hex').slice(0, 8)}.svg`;
+ files[name] = file;
+ fs.writeFileSync(at(`cards/${file}`), svg);
 }
 
 const glyphs = '7E1111117E 7F49494936 3E41414122 7F4141221C 7F49494941 7F09090901 3E4149497A 7F0808087F 00417F4100 2040413F01 7F08142241 7F40404040 7F020C027F 7F0408107F 3E4141413E 7F09090906 3E4151215E 7F09192946 4649494931 01017F0101 3F4040403F 1F2040201F 3F4038403F 6314081463 0708700807 6151494543'.split(' ');
@@ -187,9 +191,10 @@ async function render(mode, c) {
  await card(`footer-${mode}`, 1280, 148, c, b);
 }
 
+fs.rmSync(at('cards/'), { recursive: true, force: true });
 fs.mkdirSync(at('cards/'), { recursive: true });
 for (const [mode, c] of Object.entries(themes)) await render(mode, c);
-const pic = (n, alt, w) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img src="profile/cards/${n}-light.svg" width="${w}" alt="${esc(alt)}"></picture>`;
+const pic = (n, alt, w) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${files[n + '-dark']}"><img src="profile/cards/${files[n + '-light']}" width="${w}" alt="${esc(alt)}"></picture>`;
 fs.writeFileSync(at('../README.md'), [
  pic('header', `${cfg.name}, ${cfg.role}`, '100%'),
  pic('about', cfg.about.map(a => a[0]).join('; '), '100%'),
