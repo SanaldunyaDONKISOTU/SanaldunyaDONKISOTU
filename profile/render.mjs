@@ -6,6 +6,12 @@ import subset from 'subset-font';
 
 const at = p => new URL(p, import.meta.url);
 const cfg = JSON.parse(fs.readFileSync(at('config.json')));
+// hem eski (liste) hem yeni (nesne) config yapısını okur
+cfg.about = (cfg.about || []).map(x => Array.isArray(x) ? [x[0], x[1], ''] : [x.title, x.date, x.description || '']);
+cfg.stack = Array.isArray(cfg.stack) ? cfg.stack : Object.values(cfg.stack || {}).flat();
+cfg.projects = (cfg.projects || []).map(x => Array.isArray(x) ? x : [x.name, x.description || '', x.language || '', x.tags || []]);
+cfg.links = (cfg.links || []).map(x => Array.isArray(x) ? x : [x.title, x.url, x.icon || '']);
+const wrap = (str, n) => String(str).split(' ').reduce((l, w) => { const t = l.length ? l[l.length - 1] + ' ' + w : w; if (l.length && t.length <= n) l[l.length - 1] = t; else l.push(w); return l; }, []);
 const real = fs.existsSync(at('data/github.json'));
 const sample = () => {
  const days = Array.from({ length: 364 }, (_, i) => {
@@ -47,47 +53,88 @@ async function card(name, w, h, c, body, usesData = false) {
 
 const glyphs = '7E1111117E 7F49494936 3E41414122 7F4141221C 7F49494941 7F09090901 3E4149497A 7F0808087F 00417F4100 2040413F01 7F08142241 7F40404040 7F020C027F 7F0408107F 3E4141413E 7F09090906 3E4151215E 7F09192946 4649494931 01017F0101 3F4040403F 1F2040201F 3F4038403F 6314081463 0708700807 6151494543'.split(' ');
 const avatarPath = at('avatar.jpg');
-const face = fs.existsSync(avatarPath) ? await sharp(avatarPath.pathname).rotate().resize(40, 40, { fit: 'cover', position: 'attention' }).grayscale().raw().toBuffer({ resolveWithObject: true }) : null;
+const COLS = 66, ROWS = 46;
+let art = null;
+if (fs.existsSync(avatarPath)) {
+ const img = sharp(avatarPath.pathname).rotate();
+ const { width, height } = await sharp(avatarPath.pathname).metadata();
+ const cw = Math.min(width, Math.round(height * .86));
+ const { data, info } = await img.extract({ left: Math.floor((width - cw) / 2), top: 0, width: cw, height }).resize(COLS, ROWS, { fit: 'fill' }).grayscale().raw().toBuffer({ resolveWithObject: true });
+ const g = Array.from({ length: COLS * ROWS }, (_, i) => data[i * info.channels]);
+ // kenara bağlı açık alanlar arka plan sayılır
+ const bg = new Set(), q = g.map((_, i) => i).filter(i => i < COLS || i % COLS === 0 || i % COLS === COLS - 1 || i >= COLS * (ROWS - 1));
+ while (q.length) {
+  const i = q.pop();
+  if (i < 0 || i >= COLS * ROWS || bg.has(i) || g[i] < 232) continue;
+  bg.add(i); q.push(i - COLS, i + COLS); if (i % COLS) q.push(i - 1); if (i % COLS < COLS - 1) q.push(i + 1);
+ }
+ art = { g, bg };
+}
+const ascii = mode => Array.from({ length: ROWS }, (_, y) => Array.from({ length: COLS }, (_, x) => {
+ const i = y * COLS + x;
+ if (art.bg.has(i)) return ' ';
+ const ramp = '.:-=+*ox#%@', v = Math.pow(art.g[i] / 255, 1.7);
+ return ramp[Math.round((mode === 'dark' ? v : 1 - v) * (ramp.length - 1))];
+}).join(''));
 
 async function header(mode, c) {
- let b = bar(1280, 'root@trj: ~/profile', c);
- // matrix yağmuru
- for (let i = 0; i < 46; i++) {
-  const x = 405 + i * 19, chars = crypto.createHash('sha256').update('m' + i).digest('hex').slice(0, 14);
-  b += `<g class="rain" style="animation-duration:${5 + (i * 7) % 6}s;animation-delay:-${(i * 13) % 11}s" opacity=".22">` + [...chars].map((ch, k) => text(x, 70 + k * 24, ch, c.sq[3], 15)).join('') + '</g>';
- }
- for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
-  let v = 0;
-  if (face) {
-   const g = face.data[(y * 40 + x) * face.info.channels];
-   if (g < 225) v = mode === 'light' ? 1 + Math.round((224 - g) / 224 * 3) : 1 + Math.round(g / 224 * 3);
-  } else { // fotoğraf yokken geçici desen
-   const r = Math.hypot(x - 19.5, y - 19.5); if (r < 18) v = 1 + (Math.floor(r / 3) % 4);
-  }
-  b += sq(30 + x * 9, 56 + y * 9, 8, c.sq[v], (x + y) * .02);
- }
- const letters = [...cfg.name.toUpperCase()].slice(0, 8).map(ch => glyphs[ch.charCodeAt(0) - 65] || '0000000000');
- const cols = letters.length * 6 + 3, step = Math.min(26, Math.floor(820 / cols));
- for (let x = 0; x < cols; x++) for (let y = 0; y < 9; y++) {
-  const i = x - 2, l = letters[Math.floor(i / 6)];
-  const on = i >= 0 && l && i % 6 < 5 && y > 0 && y < 8 && (parseInt(l.substr((i % 6) * 2, 2), 16) >> (y - 1)) & 1;
-  b += sq(430 + x * step, 70 + y * step, step - 4, c.sq[(x * 7 + y * 13) % 11 < 8 ? 0 : 1], null);
-  if (on) b += sq(430 + x * step, 70 + y * step, step - 4, c.sq[3], .6 + x * .07);
- }
- [['$ whoami', c.mu], [cfg.role, c.tx], ['[+] status: öğreniyor, üretiyor, analiz ediyor', c.sq[3]]].forEach(([t, f], i) => b += `<g class="p" style="animation-delay:${2 + i * .8}s">` + text(430, 342 + i * 34, t, f, i === 1 ? 28 : 19) + '</g>');
- b += `<rect class="cur" x="${430 + 8}" y="${424}" width="12" height="20" fill="${c.sq[3]}"/>`;
- await card(`header-${mode}`, 1280, 460, c, b);
+ const accent = mode === 'dark' ? '#FFA657' : '#953800', val = mode === 'dark' ? '#A5D6FF' : '#0A3069';
+ let b = bar(1280, 'trj@github: ~$ neofetch', c);
+ if (art) ascii(mode).forEach((line, y) => b += `<text class="p" style="animation-delay:${(y * .04).toFixed(2)}s" x="30" y="${72 + y * 11}" font-size="11" fill="${c.tx}" textLength="435" xml:space="preserve">${esc(line)}</text>`);
+ const months = Math.floor((Date.now() - Date.UTC(2020, 10, 17)) / 2629746000);
+ const rows = [
+  ['# Profil'],
+  ['Ad', 'TRJ'],
+  ['Rol', 'SOC Analyst Adayı, Güvenlik Aracı Geliştiricisi'],
+  ['Hedef', 'Profesyonel SOC Analyst olmak'],
+  ['# Uzmanlık alanları'],
+  ['Sistemler', 'Linux, Kali Linux, Windows'],
+  ['Ağ', 'TCP/IP, DNS, HTTP/S, ARP, DHCP, VLAN'],
+  ['Güvenlik', 'Wireshark, Nmap, Burp Suite, Metasploit, SQLmap'],
+  ['Geliştirme', 'Python, Bash, PHP, MySQL'],
+  ['# Şu an öğreniyorum'],
+  ['SIEM', 'Wazuh, Security Onion, ELK Stack'],
+  ['Savunma', 'Incident Response, Threat Hunting, Log analizi'],
+  ['# İletişim'],
+  ['Instagram', 'furkankinalix'],
+  ['Blog', 'trj-blog.yazilimburada.com.tr'],
+  ['Forum', 'trjflarum.yazilimburada.com.tr']
+ ];
+ let y = 58;
+ rows.forEach(([k, v], i) => {
+  const head = v === undefined;
+  y += head ? 34 : 25;
+  b += `<g class="p" style="animation-delay:${(.4 + i * .14).toFixed(2)}s">`;
+  if (head) b += text(510, y, k.slice(2), accent, 18) + `<path d="M510 ${y + 9}H1250" stroke="${c.line}" stroke-width="1"/>`;
+  else b += text(510, y + 4, k, c.mu, 16) + text(660, y + 4, v, c.tx, 16);
+  b += '</g>';
+ });
+ b += text(30, 610, `GitHub'da ${Math.floor(months / 12)} yıl ${months % 12} ay`, c.mu, 16) + text(1250, 610, `${d.repos} depo   ${d.commits} commit (son 1 yıl)   ${d.stars} yıldız`, val, 16, 'end');
+ await card(`header-${mode}`, 1280, 630, c, b, true);
 }
 
 async function render(mode, c) {
  await header(mode, c);
  let b = bar(1280, '$ git log --graph', c);
- cfg.about.forEach(([m, date], i) => {
-  const y = 100 + i * 52, hash = crypto.createHash('sha1').update(m).digest('hex').slice(0, 7);
-  if (i < cfg.about.length - 1) b += `<rect class="p" style="animation-delay:${i * .5 + .2}s" x="47" y="${y}" width="4" height="40" fill="${c.sq[2]}"/>`;
-  b += sq(40, y - 16, 18, c.sq[3], i * .5) + `<g class="p" style="animation-delay:${i * .5}s">` + text(80, y, hash, c.sq[3]) + text(190, y, (i ? '' : '(HEAD -> main) ') + m, c.tx) + text(1240, y, date, c.mu, 18, 'end') + '</g>';
+ cfg.about.forEach(([m, date, desc], i) => {
+  const y = 100 + i * 70, hash = crypto.createHash('sha1').update(m).digest('hex').slice(0, 7);
+  if (i < cfg.about.length - 1) b += `<rect class="p" style="animation-delay:${i * .5 + .2}s" x="47" y="${y}" width="4" height="56" fill="${c.sq[2]}"/>`;
+  b += sq(40, y - 16, 18, c.sq[3], i * .5) + `<g class="p" style="animation-delay:${i * .5}s">` + text(80, y, hash, c.sq[3]) + text(190, y, (i ? '' : '(HEAD -> main) ') + m, c.tx) + text(190, y + 26, desc, c.mu, 16) + text(1240, y, date, c.mu, 18, 'end') + '</g>';
  });
- await card(`about-${mode}`, 1280, 110 + cfg.about.length * 52, c, b);
+ await card(`about-${mode}`, 1280, 90 + cfg.about.length * 70, c, b);
+
+ const goal = cfg.career_goal, focus = cfg.focus || [];
+ if (goal || focus.length) {
+  b = bar(1280, '$ cat focus.md', c);
+  focus.forEach((f, i) => b += `<g class="p" style="animation-delay:${i * .15}s">` + sq(40 + (i % 2) * 620, 72 + Math.floor(i / 2) * 36, 16, c.sq[3]) + text(68 + (i % 2) * 620, 86 + Math.floor(i / 2) * 36, f, c.tx, 19) + '</g>');
+  let y = 90 + Math.ceil(focus.length / 2) * 36;
+  if (goal) {
+   b += text(40, y + 16, '> ' + goal.title, c.sq[3], 22);
+   for (const line of wrap(goal.description, 110)) b += text(40, (y += 27) + 22, line, c.mu, 17);
+   b += text(40, y += 62, (goal.interests || []).join('  /  '), c.tx, 17);
+  }
+  await card(`focus-${mode}`, 1280, y + 30, c, b);
+ }
 
  b = '';
  cfg.stack.forEach(([n, slug], i) => {
@@ -130,7 +177,7 @@ async function render(mode, c) {
 
  await card(`projects-${mode}`, 1280, 70, c, sq(30, 25, 20, c.sq[3], 0) + text(64, 43, '$ ls -la ~/projeler', c.tx, 24));
  for (const [k, [n, desc, lang, tags]] of cfg.projects.entries())
-  await card(`project${k}-${mode}`, 630, 200, c, sq(30, 30, 20, c.sq[3], 0) + text(64, 48, n, c.tx, 26) + text(30, 96, desc, c.mu, 19) + sq(30, 140, 16, c.sq[lang === 'Python' ? 3 : 2], .4) + text(56, 154, lang, c.tx, 17) + text(600, 154, tags.map(t => '#' + t).join(' '), c.mu, 17, 'end'));
+  await card(`project${k}-${mode}`, 630, 206, c, sq(30, 30, 20, c.sq[3], 0) + text(64, 48, n, c.tx, 26) + wrap(desc, 52).slice(0, 3).map((line, j) => text(30, 90 + j * 24, line, c.mu, 18)).join('') + sq(30, 164, 16, c.sq[lang === 'Python' ? 3 : 2], .4) + text(56, 178, lang, c.tx, 17) + text(600, 178, tags.map(t => '#' + t).join(' '), c.mu, 17, 'end'));
  for (const [k, [n, , slug]] of cfg.links.entries())
   await card(`link${k}-${mode}`, 300, 90, c, icon(slug, 60, 29, 32, c.sq[3]) + text(112, 53, n, c.tx, 24));
 
@@ -146,6 +193,7 @@ const pic = (n, alt, w) => `<picture><source media="(prefers-color-scheme: dark)
 fs.writeFileSync(at('../README.md'), [
  pic('header', `${cfg.name}, ${cfg.role}`, '100%'),
  pic('about', cfg.about.map(a => a[0]).join('; '), '100%'),
+ ...(cfg.focus || cfg.career_goal ? [pic('focus', 'Odak alanları ve kariyer hedefi', '100%')] : []),
  pic('stack', cfg.stack.map(s => s[0]).join(', '), '100%'),
  pic('stats', 'GitHub istatistikleri', '49%') + ' ' + pic('languages', 'Kullanılan diller', '49%'),
  pic('streak', 'Katkı grafiği ve seri', '100%'),
