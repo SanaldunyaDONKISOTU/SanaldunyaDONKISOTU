@@ -1,6 +1,5 @@
-
 {
-  "username": "SanaldunyaDONKISOTU",
+  "username": "furkankinali-xploit",
   "name": "TRJ",
   "headline": "Cybersecurity Researcher | Aspiring SOC Analyst | Security Tool Developer",
   "role": "Cybersecurity | SOC Analyst Candidate",
@@ -39,28 +38,108 @@
   ],
   "stack": {
     "operating_systems": [
-      ["Linux", "linux"],
-      ["Kali Linux", "kalilinux"],
-      ["Windows", ""]
+      [
+        "Linux",
+        "linux"
+      ],
+      [
+        "Kali Linux",
+        "kalilinux"
+      ],
+      [
+        "Windows",
+        ""
+      ]
     ],
     "security_tools": [
-      ["Wireshark", "wireshark"],
-      ["Nmap", ""],
-      ["Metasploit", "metasploit"],
-      ["Burp Suite", "burpsuite"],
-      ["SQLmap", ""]
+      [
+        "Wireshark",
+        "wireshark"
+      ],
+      [
+        "Nmap",
+        ""
+      ],
+      [
+        "Metasploit",
+        "metasploit"
+      ],
+      [
+        "Burp Suite",
+        "burpsuite"
+      ],
+      [
+        "SQLmap",
+        ""
+      ],
+      [
+        "Nessus",
+        ""
+      ],
+      [
+        "Nikto",
+        ""
+      ],
+      [
+        "Hydra",
+        ""
+      ],
+      [
+        "John",
+        ""
+      ],
+      [
+        "Hashcat",
+        ""
+      ],
+      [
+        "Gobuster",
+        ""
+      ],
+      [
+        "Wazuh",
+        ""
+      ],
+      [
+        "Splunk",
+        "splunk"
+      ]
     ],
     "programming": [
-      ["Python", "python"],
-      ["Bash", "gnubash"],
-      ["PHP", "php"],
-      ["JavaScript", "javascript"],
-      ["MySQL", "mysql"]
+      [
+        "Python",
+        "python"
+      ],
+      [
+        "Bash",
+        "gnubash"
+      ],
+      [
+        "PHP",
+        "php"
+      ],
+      [
+        "JavaScript",
+        "javascript"
+      ],
+      [
+        "MySQL",
+        "mysql"
+      ]
     ],
     "infrastructure": [
-      ["VirtualBox", "virtualbox"],
-      ["VMware", "vmware"],
-      ["Telegram", "telegram"]
+      [
+        "VirtualBox",
+        "virtualbox"
+      ],
+      [
+        "VMware",
+        "vmware"
+      ],
+      [
+        "Telegram",
+        "telegram"
+      ]
     ]
   },
   "projects": [
@@ -69,28 +148,44 @@
       "description": "SOC analizleri, güvenlik operasyonları ve savunma odaklı çalışmalar için geliştirilen Python araç seti.",
       "language": "Python",
       "category": "Blue Team",
-      "tags": ["SOC", "Blue Team", "Security Automation"]
+      "tags": [
+        "SOC",
+        "Blue Team",
+        "Security Automation"
+      ]
     },
     {
       "name": "TRJ-DomainSpy",
       "description": "Domain ve ağ keşif süreçlerini destekleyen güvenlik araştırma aracı.",
       "language": "Python",
       "category": "Security Research",
-      "tags": ["OSINT", "Network Reconnaissance", "Python"]
+      "tags": [
+        "OSINT",
+        "Network Reconnaissance",
+        "Python"
+      ]
     },
     {
       "name": "TRJ-X",
       "description": "Otomasyon ve bot geliştirme üzerine deneysel JavaScript projesi.",
       "language": "JavaScript",
       "category": "Automation",
-      "tags": ["JavaScript", "Automation", "Bot Development"]
+      "tags": [
+        "JavaScript",
+        "Automation",
+        "Bot Development"
+      ]
     },
     {
       "name": "whatsapp-clone",
       "description": "Modern mesajlaşma arayüzü ve web uygulaması geliştirme üzerine klon projesi.",
       "language": "JavaScript",
       "category": "Web Development",
-      "tags": ["JavaScript", "Web Development", "UI"]
+      "tags": [
+        "JavaScript",
+        "Web Development",
+        "UI"
+      ]
     }
   ],
   "career_goal": {
@@ -107,7 +202,7 @@
   "links": [
     {
       "title": "GitHub",
-      "url": "https://github.com/SanaldunyaDONKISOTU",
+      "url": "https://github.com/furkankinali-xploit",
       "icon": "github"
     }
   ]
